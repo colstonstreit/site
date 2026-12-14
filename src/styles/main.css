@@ -1,0 +1,278 @@
+*,
+*:before,
+*:after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  line-height: 1.5;
+}
+
+:root {
+  --background-color: rgb(70, 70, 70);
+  --main-content-color: white;
+  --text-color: #111111;
+  --muted-color: #555555;
+  --link-color: rgb(93, 0, 255);
+  --chip-background: #dddddd;
+  --chip-border: #333333;
+  --button-background: #dddddd;
+  --button-background-hover: #eeeeee;
+  --rule-color: #e0e0e0;
+
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background-color: #111111;
+    --main-content-color: #1c1c1c;
+    --text-color: #e8e8e8;
+    --muted-color: #a0a0a0;
+    /* Lightened from the light-mode purple, which falls to ~1.3:1 on a dark
+       ground. This lands at ~7.4:1 against --main-content-color. */
+    --link-color: #b49cff;
+    --chip-background: #2e2e2e;
+    --chip-border: #555555;
+    --button-background: #2e2e2e;
+    --button-background-hover: #3a3a3a;
+    --rule-color: #333333;
+  }
+}
+
+html {
+  background-color: var(--background-color);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans",
+    "Droid Sans", "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: var(--text-color);
+  background-color: var(--background-color);
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+}
+
+main {
+  margin: 0 auto;
+  max-width: 1000px;
+  padding: 0 5%;
+  background-color: var(--main-content-color);
+}
+
+.content {
+  padding: 2rem 0;
+}
+
+section {
+  padding-bottom: 2rem;
+}
+
+a {
+  text-decoration: none;
+  color: var(--link-color);
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 2px solid var(--link-color);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+p {
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+h2 {
+  margin-bottom: 0.5em;
+}
+
+/* Header ------------------------------------------------------------------ */
+
+.siteHeader {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 2rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--rule-color);
+}
+
+.siteHeader h1 {
+  line-height: 1.2;
+}
+
+.tagline {
+  margin: 0.25rem 0 0;
+  color: var(--muted-color);
+  font-size: 1.1rem;
+}
+
+.socialLinks {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  color: var(--text-color);
+}
+
+.socialLinks a {
+  display: inline-flex;
+  color: inherit;
+}
+
+.socialLinks a:hover {
+  color: var(--link-color);
+  text-decoration: none;
+}
+
+/* Experience -------------------------------------------------------------- */
+
+.relevantExperience ul {
+  list-style-position: outside;
+  padding-left: 1.5rem;
+}
+
+.relevantExperience ul li {
+  margin-top: 0.5rem;
+}
+
+.relevantExperience .experience:not(:last-of-type) {
+  padding-bottom: 1rem;
+}
+
+.relevantExperience .experience:last-of-type {
+  padding-bottom: 0;
+}
+
+.experienceTime {
+  font-style: italic;
+  color: var(--muted-color);
+}
+
+/* Projects ---------------------------------------------------------------- */
+
+ul.projectTools {
+  margin-top: 0.5rem;
+  list-style-type: none;
+  display: flex;
+  gap: 0.5em;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+ul.projectTools li {
+  border: 1px solid var(--chip-border);
+  padding: 0 0.5em;
+  border-radius: 5px;
+  background-color: var(--chip-background);
+}
+
+.projectTitleAndLinks {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.projectLinks {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  color: var(--text-color);
+}
+
+.projectLinks a {
+  display: inline-flex;
+  padding-inline: 0.25em;
+  color: inherit;
+}
+
+.projectLinks a:hover {
+  color: var(--link-color);
+  text-decoration: none;
+}
+
+.featuredProject {
+  margin-bottom: 1rem;
+}
+
+.projectDescription {
+  margin-bottom: 0;
+}
+
+/* Icons ------------------------------------------------------------------- */
+
+.github-icon,
+.linkedIn-icon,
+.email-icon,
+.see-live-icon {
+  display: inline-block;
+  height: 1.5em;
+  width: 1.5em;
+}
+
+/* Link buttons ------------------------------------------------------------ */
+
+.linkButtons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+.linkButton {
+  display: inline-block;
+  border: 1px solid var(--chip-border);
+  border-radius: 5px;
+  padding: 0.5rem 1rem;
+  background-color: var(--button-background);
+  color: var(--text-color);
+  transition: background-color 0.25s ease-in-out;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.linkButton:hover {
+  background-color: var(--button-background-hover);
+  text-decoration: none;
+}
+
+/* Footer ------------------------------------------------------------------ */
+
+.siteFooter {
+  padding-top: 2rem;
+  border-top: 1px solid var(--rule-color);
+}
+
+.siteFooter .socialLinks {
+  margin-top: 1rem;
+}
+
+/* ------------------------------------------------------------------------- */
+
+@media (max-width: 500px) {
+  html {
+    font-size: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
