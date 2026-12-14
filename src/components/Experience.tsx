@@ -1,7 +1,7 @@
 import type { Experience as ExperienceData } from "../types";
 import { experiences } from "../data/content";
 
-function Experience({ title, company, companyLink, time, bullets }: ExperienceData) {
+function Experience({ title, company, companyLink, time, context, bullets }: ExperienceData) {
   return (
     <div className="experience">
       <h3>
@@ -11,6 +11,7 @@ function Experience({ title, company, companyLink, time, bullets }: ExperienceDa
         </a>
       </h3>
       <span className="experienceTime">{time}</span>
+      {context && <p className="experienceContext">{context}</p>}
       <ul>
         {bullets.map((bullet) => (
           <li key={bullet}>{bullet}</li>

@@ -3,6 +3,7 @@ export interface Experience {
   company: string;
   companyLink: string;
   time: string;
+  context?: string;
   bullets: string[];
 }
 

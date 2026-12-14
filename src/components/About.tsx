@@ -8,11 +8,13 @@ export default function About() {
       {aboutParagraphs.map((paragraph) => (
         <p key={paragraph.slice(0, 40)}>{paragraph}</p>
       ))}
-      <div className="linkButtons">
-        {aboutLinks.map(({ text, link }) => (
-          <LinkButton key={link} text={text} link={link} />
-        ))}
-      </div>
+      {aboutLinks.length > 0 && (
+        <div className="linkButtons">
+          {aboutLinks.map(({ text, link }) => (
+            <LinkButton key={link} text={text} link={link} />
+          ))}
+        </div>
+      )}
     </section>
   );
 }
