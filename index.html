@@ -30,6 +30,17 @@
     <!-- Paths are relative to public/: Vite prepends the /site/ base in dev and build. -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Preload the Latin subsets of every font weight used above the fold.
+         Without this, the browser only discovers fonts after CSS is parsed and
+         layout runs, so text visibly swaps from the fallback a beat later.
+         Vite rewrites these to the same hashed files the @fontsource CSS uses. -->
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource/press-start-2p/files/press-start-2p-latin-400-normal.woff2" />
   </head>
   <body>
     <div id="root"></div>
