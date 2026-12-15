@@ -222,6 +222,59 @@
   }
 }
 
+/* The cat sits on the keys under the top of the arc, where the ball is always well overhead.
+   Its body is centered on the court; the extra width on the right is its tail. */
+.pianoCat {
+  /* Sampled from a photo of her, then brightened a touch to hold up against the navy. */
+  --cat-dark: #4d3b32;
+  --cat-brown: #8a5e46;
+  --cat-ginger: #c78c58;
+  --cat-cream: #ddb588;
+  --cat-shade: #2a201b;
+  --cat-ear: #a87a5c;
+  --cat-nose: #2e2420;
+  --cat-eye: #b8d48f;
+  --cat-px: 4px;
+
+  position: absolute;
+  left: calc(50% - 8 * var(--cat-px));
+  bottom: var(--keys-h);
+  width: calc(20 * var(--cat-px));
+  overflow: visible;
+}
+
+.catTailUp {
+  visibility: hidden;
+  animation: cat-tail-up 5s step-end infinite;
+}
+
+.catTailDown {
+  animation: cat-tail-down 5s step-end infinite;
+}
+
+.catLids {
+  visibility: hidden;
+  animation: cat-blink 4.3s step-end infinite;
+}
+
+@keyframes cat-tail-up {
+  0%, 100% { visibility: hidden; }
+  70%, 76%, 82% { visibility: visible; }
+  73%, 79%, 85% { visibility: hidden; }
+}
+
+@keyframes cat-tail-down {
+  0%, 100% { visibility: visible; }
+  70%, 76%, 82% { visibility: hidden; }
+  73%, 79%, 85% { visibility: visible; }
+}
+
+@keyframes cat-blink {
+  0%, 100% { visibility: hidden; }
+  94% { visibility: visible; }
+  97% { visibility: hidden; }
+}
+
 /* On narrow screens the court leaves the text alone and becomes its own strip below it. */
 @media (max-width: 899px) {
   .court {
@@ -238,6 +291,10 @@
   .courtNotes {
     display: none;
   }
+
+  .pianoCat {
+    --cat-px: 3px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -245,7 +302,10 @@
   .ball,
   .paddle,
   .keyLitStart,
-  .keyLitEnd {
+  .keyLitEnd,
+  .catTailUp,
+  .catTailDown,
+  .catLids {
     animation: none;
   }
 }

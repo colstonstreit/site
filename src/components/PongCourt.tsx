@@ -1,4 +1,5 @@
-import type { CSSProperties } from "react";
+import { useRef, type CSSProperties } from "react";
+import PianoCat from "./PianoCat";
 import "../styles/pong.css";
 
 /** Horizontal positions as a percentage of the court's width, mirrored around the center. */
@@ -37,6 +38,8 @@ const courtVars = {
 } as CSSProperties;
 
 export default function PongCourt() {
+  const ballRef = useRef<HTMLDivElement>(null);
+
   return (
     <div className="court" style={courtVars} aria-hidden="true">
       <div className="courtNotes courtEquations">
@@ -61,10 +64,11 @@ export default function PongCourt() {
         <span key={x} className="arcDot" style={{ "--x": `${x}%`, "--y": y } as CSSProperties} />
       ))}
       <div className="ballTrack">
-        <div className="ball" />
+        <div ref={ballRef} className="ball" />
       </div>
       <span className="paddle paddleLeft" />
       <span className="paddle paddleRight" />
+      <PianoCat ballRef={ballRef} />
 
       <div className="keys">
         {keys.map(({ hasBlack, litClass }, i) => (
