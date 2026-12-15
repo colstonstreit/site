@@ -15,8 +15,8 @@ export default function App() {
       <main>
         <Hero />
         <div className="container">
-          <DebugLog />
           <WorkExperience />
+          <DebugLog />
           <Projects />
           <About />
         </div>

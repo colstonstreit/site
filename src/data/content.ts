@@ -5,7 +5,7 @@ export const profile = {
   headline: "Software Engineer",
   education: "Purdue CS + Math",
   pitch: "Real-time capture, media pipelines, and production support in C#/.NET, C++, Python, and SQL Server.",
-  status: "ready for next match · mid/senior · remote or hybrid",
+  status: "online · open to mid/senior roles · remote or hybrid",
   resume: "https://drive.google.com/file/d/1tsjg7WHdJnDsvEdJYDme4lXjqfZE3QfN/view?usp=sharing",
   email: "colstonstreit@gmail.com",
   github: "https://github.com/colstonstreit",
@@ -138,7 +138,7 @@ export const debugLog: DebugEntry[] = [
   {
     id: "003",
     category: "real-time",
-    title: "Unreliable multichannel audio ingest",
+    title: "Unreliable real-time audio ingest",
     cause: "C#/.NET garbage collection pauses caused latency spikes, preventing dependable real-time capture.",
     fix: "Built a C++ ASIO app that avoided those pauses, allowing stable ingest of up to 16 channels at 192 kHz / 24-bit.",
   },
