@@ -357,6 +357,10 @@ h3 {
   --keys-h: calc(100cqw / var(--key-count) * var(--key-aspect));
   /* Gap above the top of the arc. */
   --headroom: 40px;
+  /* The cat sits on the keys, so the text keeps at least her height (plus a gap) clear of
+     them, and the same above, to stay centered. --cat-px sizes her sprite in pong.css. */
+  --cat-px: 4px;
+  --cat-clearance: calc(var(--cat-rows) * var(--cat-px) + 24px);
 
   position: relative;
   container-type: inline-size;
@@ -372,7 +376,8 @@ h3 {
   flex: 1;
   max-width: 700px;
   margin: 0 auto;
-  padding: var(--headroom) 24px var(--keys-h);
+  padding: calc(var(--headroom) + var(--cat-clearance)) 24px
+    calc(var(--keys-h) + var(--cat-clearance));
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -612,11 +617,104 @@ h3 {
   color: var(--body);
 }
 
-.aboutLinks {
+.inventory {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.inventorySlots {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 24px;
-  font-weight: 500;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.inventorySlot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 260px;
+  padding: 12px 40px 12px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.inventorySlot:hover {
+  border-color: var(--accent);
+  background: var(--surface-raised);
+}
+
+.inventoryIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--bg);
+}
+
+.inventoryText {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.inventoryLabel {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.inventoryDetail {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.inventoryArrow {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  color: var(--faint);
+  transition: color 120ms ease;
+}
+
+.inventorySlot:hover .inventoryArrow {
+  color: var(--accent);
+}
+
+.pixelIcon .px-o { fill: var(--faint); }
+.pixelIcon .px-p { fill: var(--body); }
+.pixelIcon .px-l { fill: var(--faint); }
+.pixelIcon .px-f { fill: var(--muted); }
+.pixelIcon .px-d { fill: var(--muted); }
+.pixelIcon .px-r { fill: var(--accent); }
+
+@media (max-width: 899px) {
+  .inventorySlot {
+    min-width: 0;
+  }
+
+  .inventorySlots > li {
+    flex: 1 1 240px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inventorySlot,
+  .inventoryArrow {
+    transition: none;
+  }
 }
 
 /* Footer ------------------------------------------------------------------ */

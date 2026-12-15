@@ -1,4 +1,6 @@
-import type { DebugEntry, Experience, Project, ResourceLink } from "../types";
+import type { DebugEntry, Experience, InventoryItem, Project } from "../types";
+
+const resumeLink = "https://drive.google.com/file/d/1tsjg7WHdJnDsvEdJYDme4lXjqfZE3QfN/view?usp=sharing";
 
 export const profile = {
   name: "Colston Streit",
@@ -6,7 +8,7 @@ export const profile = {
   education: "Purdue CS + Math",
   pitch: "Real-time capture, media pipelines, and production support in C#/.NET, C++, Python, and SQL Server.",
   status: "online · open to mid/senior roles · remote or hybrid",
-  resume: "https://drive.google.com/file/d/1tsjg7WHdJnDsvEdJYDme4lXjqfZE3QfN/view?usp=sharing",
+  resume: resumeLink,
   email: "colstonstreit@gmail.com",
   github: "https://github.com/colstonstreit",
   linkedIn: "https://www.linkedin.com/in/colston-streit/",
@@ -21,9 +23,19 @@ export const aboutParagraphs: string[] = [
   "I am based in Franklin, Indiana, and I am looking for a mid- to senior-level software engineering role, ideally remote or hybrid. If you would like to chat or discuss an opportunity, please reach out!",
 ];
 
-export const aboutLinks: ResourceLink[] = [
+export const inventory: InventoryItem[] = [
   {
-    text: "See my Purdue transcript",
+    label: "RESUME.PDF",
+    detail: "Latest version",
+    ariaLabel: "Resume (PDF on Google Drive, opens in a new tab)",
+    icon: "page",
+    link: resumeLink,
+  },
+  {
+    label: "TRANSCRIPT.PDF",
+    detail: "Purdue · CS + Math, 2023",
+    ariaLabel: "Purdue transcript (PDF on Google Drive, opens in a new tab)",
+    icon: "diploma",
     link: "https://drive.google.com/file/d/1f7s7ZzVjoKKtCFHsQIxFUprbOt3pinDP/view?usp=sharing",
   },
 ];

@@ -53,6 +53,8 @@ const TAIL_UP = [
 
 const WIDTH = 20;
 const HEIGHT = HEAD.length + BODY.length;
+/** Sprite rows, so the hero can keep its text clear of the cat. */
+export const CAT_ROWS = HEIGHT;
 const TAIL_TOP = HEIGHT - TAIL_DOWN.length;
 /** The head turns around the neck, and looks out from between the eyes. */
 const PIVOT = { x: 8, y: HEAD.length - 1 };

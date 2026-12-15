@@ -33,7 +33,14 @@ export interface DebugEntry {
   fix: string;
 }
 
-export interface ResourceLink {
-  text: string;
+/** A document shown as an item slot in the About section's inventory. */
+export interface InventoryItem {
+  /** File-style name shown in the pixel font, e.g. "RESUME.PDF". */
+  label: string;
+  /** Short line under the label. */
+  detail: string;
+  /** Read by screen readers instead of the label and detail. */
+  ariaLabel: string;
+  icon: "page" | "diploma";
   link: string;
 }

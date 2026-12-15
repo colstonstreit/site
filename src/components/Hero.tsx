@@ -1,10 +1,11 @@
 import type { CSSProperties } from "react";
 import PongCourt, { KEY_COUNT } from "./PongCourt";
+import { CAT_ROWS } from "./PianoCat";
 import { profile } from "../data/content";
 
 export default function Hero() {
   return (
-    <section id="top" className="hero" style={{ "--key-count": KEY_COUNT } as CSSProperties}>
+    <section id="top" className="hero" style={{ "--key-count": KEY_COUNT, "--cat-rows": CAT_ROWS } as CSSProperties}>
       <div className="heroContent">
         <p className="pixelLabel">PLAYER 1 · {profile.name.toUpperCase()}</p>
         <h1>{profile.headline}</h1>

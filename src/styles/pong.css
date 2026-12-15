@@ -234,7 +234,6 @@
   --cat-ear: #a87a5c;
   --cat-nose: #2e2420;
   --cat-eye: #b8d48f;
-  --cat-px: 4px;
 
   position: absolute;
   left: calc(50% - 8 * var(--cat-px));
