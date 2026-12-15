@@ -1,281 +1,699 @@
 *,
-*:before,
-*:after {
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  line-height: 1.5;
 }
 
 :root {
-  --background-color: rgb(70, 70, 70);
-  --main-content-color: white;
-  --text-color: #111111;
-  --muted-color: #555555;
-  --link-color: rgb(93, 0, 255);
-  --chip-background: #dddddd;
-  --chip-border: #333333;
-  --button-background: #dddddd;
-  --button-background-hover: #eeeeee;
-  --rule-color: #e0e0e0;
+  --bg: #0c1220;
+  --surface: #131a2a;
+  --surface-raised: #1a2336;
+  --border: #263048;
+  --border-strong: #34405a;
+  --text: #e6ebf2;
+  --body: #b3bdcc;
+  --muted: #94a0b4;
+  --faint: #5e6a80;
+  --accent: #5cc8b2;
+  --arc-dot: #2d5f5c;
+  --key: #1f2839;
+  --black-key: #080c16;
 
-  color-scheme: light dark;
-}
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --font-pixel: "Press Start 2P", var(--font-mono);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background-color: #111111;
-    --main-content-color: #1c1c1c;
-    --text-color: #e8e8e8;
-    --muted-color: #a0a0a0;
-    --link-color: #b49cff;
-    --chip-background: #2e2e2e;
-    --chip-border: #555555;
-    --button-background: #2e2e2e;
-    --button-background-hover: #3a3a3a;
-    --rule-color: #333333;
-  }
+  --gutter: clamp(20px, 5vw, 56px);
+
+  color-scheme: dark;
 }
 
 html {
-  background-color: var(--background-color);
+  scroll-behavior: smooth;
+  background: var(--bg);
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans",
-    "Droid Sans", "Helvetica Neue", sans-serif;
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text);
+  background-color: var(--bg);
+  background-image: repeating-linear-gradient(0deg, rgb(255 255 255 / 0.018) 0 1px, transparent 1px 3px);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  color: var(--text-color);
-  background-color: var(--background-color);
-}
-
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
-}
-
-main {
-  margin: 0 auto;
-  max-width: 1000px;
-  padding: 0 5%;
-  background-color: var(--main-content-color);
-}
-
-.content {
-  padding: 2rem 0;
-}
-
-section {
-  padding-bottom: 2rem;
 }
 
 a {
-  text-decoration: none;
-  color: var(--link-color);
+  color: var(--text);
+  text-underline-offset: 3px;
 }
 
 a:hover {
-  text-decoration: underline;
+  color: var(--accent);
 }
 
 :focus-visible {
-  outline: 2px solid var(--link-color);
-  outline-offset: 2px;
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
   border-radius: 2px;
 }
 
-p {
-  margin-top: 1rem;
-  margin-bottom: 1rem;
-}
-
-p:last-child {
-  margin-bottom: 0;
+h1,
+h2,
+h3 {
+  line-height: 1.2;
 }
 
 h2 {
-  margin-bottom: 0.5em;
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/* Shared ------------------------------------------------------------------ */
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-block: 48px;
+  /* Clears the sticky nav bar after an in-page jump. */
+  scroll-margin-top: 72px;
+}
+
+.sectionHeading {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pixelLabel {
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  line-height: 1.8;
+  color: var(--accent);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.monoAccent {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--accent);
+}
+
+.muted {
+  color: var(--body);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 16px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.button:hover {
+  border-color: var(--accent);
+}
+
+.buttonPrimary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.buttonPrimary:hover {
+  background: transparent;
 }
 
 /* Header ------------------------------------------------------------------ */
 
 .siteHeader {
+  position: relative;
+  z-index: 9;
+}
+
+.siteHeaderBar {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: 12px 32px;
   align-items: center;
   justify-content: space-between;
-  padding-bottom: 2rem;
-  margin-bottom: 2rem;
-  border-bottom: 1px solid var(--rule-color);
+  padding-block: 22px;
 }
 
-.siteHeader h1 {
-  line-height: 1.2;
-}
-
-.tagline {
-  margin: 0.25rem 0 0;
-  color: var(--muted-color);
-  font-size: 1.1rem;
-}
-
-.socialLinks {
-  display: flex;
-  gap: 0.75rem;
-  align-items: center;
-  color: var(--text-color);
-}
-
-.socialLinks a {
-  display: inline-flex;
-  color: inherit;
-}
-
-.socialLinks a:hover {
-  color: var(--link-color);
+.logo {
+  font-family: var(--font-pixel);
+  font-size: 13px;
+  color: var(--accent);
   text-decoration: none;
 }
 
-/* Experience -------------------------------------------------------------- */
-
-.relevantExperience ul {
-  list-style-position: outside;
-  padding-left: 1.5rem;
+.siteNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 26px;
+  font-family: var(--font-mono);
+  font-size: 14px;
 }
 
-.relevantExperience ul li {
-  margin-top: 0.5rem;
+.siteNav a {
+  color: var(--muted);
+  text-decoration: none;
 }
 
-.relevantExperience .experience:not(:last-of-type) {
-  padding-bottom: 1rem;
+.siteNav a:hover {
+  color: var(--accent);
 }
 
-.relevantExperience .experience:last-of-type {
+/* Sticky nav --------------------------------------------------------------- */
+
+.stickyNav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10;
+  background: rgb(12 18 32 / 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  transform: translateY(-100%);
+  transition: transform 0.2s ease;
+}
+
+.stickyNav[data-visible="true"] {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stickyNav {
+    transition: none;
+  }
+}
+
+.stickyBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  min-height: 56px;
+}
+
+.stickyLinks {
+  display: flex;
+  gap: 26px;
+}
+
+.stickyLinks a,
+.dropMenu a {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.stickyLinks a:hover,
+.dropMenu a:hover,
+.stickyLinks a[aria-current],
+.dropMenu a[aria-current] {
+  color: var(--accent);
+}
+
+.stickyLinks a[aria-current]::before,
+.dropMenu a[aria-current]::before {
+  content: "▸ ";
+}
+
+.menuToggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.menuToggle span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--text);
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.menuToggle[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menuToggle[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+
+.menuToggle[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.dropMenu {
+  display: flex;
+  flex-direction: column;
+  padding: 4px var(--gutter) 12px;
+  border-top: 1px solid var(--border);
+}
+
+.dropMenu[hidden] {
+  display: none;
+}
+
+/* The header sits in the page flow, so its menu overlays the hero instead of pushing it down. */
+.headerMenu {
+  position: absolute;
+  inset: 100% 0 auto;
+  background: rgb(12 18 32 / 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+
+.dropMenu a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  font-size: 15px;
+}
+
+@media (max-width: 899px) {
+  .stickyLinks,
+  .siteNav {
+    display: none;
+  }
+
+  .menuToggle {
+    display: flex;
+  }
+
+  /* Keep the full tap target without making the header taller than its text. */
+  .siteHeaderBar .menuToggle {
+    margin-block: -10px;
+  }
+}
+
+@media (min-width: 900px) {
+  .dropMenu {
+    display: none;
+  }
+}
+
+/* Hero -------------------------------------------------------------------- */
+
+/* Court geometry shared by the hero text and the PongCourt inside it. Custom properties
+   resolve cqw where they are used: against .hero for the text, against .court for the
+   court's children. Both span the same width, so the two agree. */
+.hero {
+  /* Real white keys are ~23.5mm wide by ~150mm long, so their length follows their width. */
+  --key-aspect: 6.4;
+  --keys-h: calc(100cqw / var(--key-count) * var(--key-aspect));
+  /* Gap above the top of the arc. */
+  --headroom: 40px;
+
+  position: relative;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  min-height: 720px;
+}
+
+/* Fills the band between the top of the arc and the top of the keys, centered inside it. */
+.heroContent {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: var(--headroom) 24px var(--keys-h);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  text-align: center;
+}
+
+.heroContent .pixelLabel {
+  font-size: 12px;
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 5.4vw, 68px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.heroPitch {
+  max-width: 560px;
+  color: var(--body);
+}
+
+.heroDivider {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.heroStatus {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.statusDot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  background: var(--accent);
+}
+
+@media (max-width: 899px) {
+  .hero {
+    min-height: 0;
+    gap: 40px;
+  }
+
+  /* The court is its own strip below the text here, so there is nothing to center against. */
+  .heroContent {
+    flex: none;
+    padding: 48px 24px 0;
+  }
+}
+
+/* Debug log --------------------------------------------------------------- */
+
+.section:first-child {
+  padding-top: 80px;
+}
+
+.debugCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+}
+
+.debugCard h3 {
+  line-height: 1.3;
+}
+
+.debugCard dl {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 15px;
+  color: var(--body);
+}
+
+.debugCard dt {
+  display: inline;
+  margin-right: 0.6em;
+  font-family: var(--font-mono);
+  color: var(--muted);
+}
+
+.debugCard dd {
+  display: inline;
+}
+
+/* Work timeline ----------------------------------------------------------- */
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  margin-left: 6px;
+  border-left: 2px dotted var(--border-strong);
+}
+
+.timelineItem {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 0 40px 32px;
+}
+
+.timelineItem:last-child {
   padding-bottom: 0;
 }
 
-.experienceTime {
-  font-style: italic;
-  color: var(--muted-color);
+.timelineMarker {
+  position: absolute;
+  left: -7px;
+  top: 7px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--faint);
+  background: var(--bg);
 }
 
-.experienceContext {
-  margin-top: 0.5rem;
-  color: var(--muted-color);
+.timelineItem:first-child .timelineMarker {
+  left: -8px;
+  top: 6px;
+  width: 14px;
+  height: 14px;
+  border: none;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+}
+
+.timelineItem h3 {
+  font-size: 20px;
+}
+
+.timelineItem h3 a {
+  text-decoration: none;
+}
+
+.timelineItem h3 a:hover {
+  text-decoration: underline;
+}
+
+.timelineItem .muted {
+  max-width: 800px;
+}
+
+.bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 820px;
+  padding-left: 20px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.tags li {
+  padding: 3px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
 }
 
 /* Projects ---------------------------------------------------------------- */
 
-ul.projectTools {
-  margin-top: 0.5rem;
-  list-style-type: none;
+.projectCard {
   display: flex;
-  gap: 0.5em;
-  align-items: center;
-  flex-wrap: wrap;
+  flex-direction: column;
+  overflow: hidden;
 }
 
-ul.projectTools li {
-  border: 1px solid var(--chip-border);
-  padding: 0 0.5em;
-  border-radius: 5px;
-  background-color: var(--chip-background);
+.projectImage {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-bottom: 1px solid var(--border);
 }
 
-.projectTitleAndLinks {
+.projectImageFallback {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  justify-content: center;
+  padding: 24px;
+  background: var(--surface-raised);
+  font-family: var(--font-pixel);
+  font-size: 14px;
+  line-height: 1.8;
+  text-align: center;
+  color: var(--accent);
+}
+
+.projectBody {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: 10px;
+  padding: 22px 24px 24px;
+}
+
+.projectBody .muted {
+  flex-grow: 1;
+  font-size: 15px;
 }
 
 .projectLinks {
   display: flex;
-  align-items: center;
-  margin-left: auto;
-  color: var(--text-color);
+  gap: 20px;
+  font-size: 15px;
+  font-weight: 500;
 }
 
-.projectLinks a {
-  display: inline-flex;
-  padding-inline: 0.25em;
-  color: inherit;
+/* About ------------------------------------------------------------------- */
+
+.about > p {
+  max-width: 760px;
+  color: var(--body);
 }
 
-.projectLinks a:hover {
-  color: var(--link-color);
-  text-decoration: none;
-}
-
-.featuredProject {
-  margin-bottom: 1rem;
-}
-
-.projectDescription {
-  margin-bottom: 0;
-}
-
-/* Icons ------------------------------------------------------------------- */
-
-.github-icon,
-.linkedIn-icon,
-.email-icon,
-.see-live-icon {
-  display: inline-block;
-  height: 1.5em;
-  width: 1.5em;
-}
-
-/* Link buttons ------------------------------------------------------------ */
-
-.linkButtons {
+.aboutLinks {
   display: flex;
-  gap: 1rem;
   flex-wrap: wrap;
-  justify-content: center;
-  margin-top: 1.5rem;
-}
-
-.linkButton {
-  display: inline-block;
-  border: 1px solid var(--chip-border);
-  border-radius: 5px;
-  padding: 0.5rem 1rem;
-  background-color: var(--button-background);
-  color: var(--text-color);
-  transition: background-color 0.25s ease-in-out;
-  font-size: 0.9rem;
-  cursor: pointer;
-}
-
-.linkButton:hover {
-  background-color: var(--button-background-hover);
-  text-decoration: none;
+  gap: 12px 24px;
+  font-weight: 500;
 }
 
 /* Footer ------------------------------------------------------------------ */
 
 .siteFooter {
-  padding-top: 2rem;
-  border-top: 1px solid var(--rule-color);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-top: 48px;
+  scroll-margin-top: 72px;
+  padding-block: 64px 56px;
+  border-top: 1px solid var(--border);
 }
 
-.siteFooter .socialLinks {
-  margin-top: 1rem;
+.footerMain {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.siteFooter h2 {
+  font-size: clamp(36px, 5vw, 56px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.footerNote {
+  color: var(--body);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.footerEmail {
+  font-size: clamp(18px, 2.4vw, 24px);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.footerMeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.footerUpdated {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.footerLinks {
+  display: flex;
+  gap: 24px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
+
+.footerLinks a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.footerLinks a:hover {
+  color: var(--accent);
 }
 
 /* ------------------------------------------------------------------------- */
 
-@media (max-width: 500px) {
-  html {
-    font-size: 0.9rem;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   * {
     transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
   }
 }

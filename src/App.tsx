@@ -1,19 +1,29 @@
 import Header from "./components/Header";
-import About from "./components/About";
-import RelevantExperience from "./components/Experience";
+import StickyNav from "./components/StickyNav";
+import Hero from "./components/Hero";
+import DebugLog from "./components/DebugLog";
+import WorkExperience from "./components/Experience";
 import Projects from "./components/FeaturedProject";
+import About from "./components/About";
 import Footer from "./components/Footer";
 
 export default function App() {
   return (
-    <main>
-      <div className="content">
-        <Header />
-        <About />
-        <RelevantExperience />
-        <Projects />
+    <>
+      <Header />
+      <StickyNav />
+      <main>
+        <Hero />
+        <div className="container">
+          <DebugLog />
+          <WorkExperience />
+          <Projects />
+          <About />
+        </div>
+      </main>
+      <div className="container">
         <Footer />
       </div>
-    </main>
+    </>
   );
 }

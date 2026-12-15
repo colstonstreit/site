@@ -12,7 +12,7 @@ experience, and selected projects.
 | Build | [Vite](https://vite.dev) 8 |
 | UI | React 19 |
 | Language | TypeScript 6 (strict) |
-| Styling | Plain CSS with custom properties — no framework |
+| Styling | Plain CSS with custom properties — no framework; fonts self-hosted via Fontsource |
 | Hosting | GitHub Pages, deployed by GitHub Actions |
 
 No router: the site is one page. No CSS framework, no component library, no state
@@ -52,15 +52,22 @@ vite.config.ts          base: '/site/' — see note below
 src/
   main.tsx              React entry point
   App.tsx               section order
-  types.ts              Experience, Project, ResourceLink
+  types.ts              Experience, Project, DebugEntry, ResourceLink
   data/content.ts       ← all site copy
-  components/           one file per section, plus Icons and LinkButton
-  styles/main.css       single stylesheet, light + dark palettes
+  components/           one file per section, plus SectionHeading and PongCourt (the hero animation)
+  styles/main.css       theme tokens and section styles (dark only)
+  styles/pong.css       hero animation
 public/                 copied to dist/ verbatim
 ```
 
 **All written content is in `src/data/content.ts`.** Components take typed data and
 render it, so updating the site is a one-file edit that the compiler checks.
+
+**Bump `profile.lastUpdated`** in `content.ts` (format `YYYY-MM`) whenever you
+update or review the content. It's shown in the footer as "last updated …" and is set by hand on purpose.
+
+**Project screenshots** go in `src/assets/projects/`. Import the file in
+`content.ts` and set the project's `image` (`{ src, alt }`); projects without one show a fallback tile.
 
 ## Things worth knowing before you change something
 
@@ -97,6 +104,4 @@ This requires **Settings → Pages → Source** to be set to **GitHub Actions**.
 
 ## TODO
 
-- Content is stale as of April 2023 — graduation date, the "Present" on the Purdue IT
-  role, and the in-progress framing on Kadence and Grade Calculator all need updating.
 - Project cards could use screenshots.

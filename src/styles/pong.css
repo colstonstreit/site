@@ -1,0 +1,251 @@
+/* Vertical geometry is anchored to the bottom of the court, where the keys are,
+   and sized in container units so the arc scales with whatever space it has.
+   --keys-h and --headroom are inherited from .hero, which also lays its text out with them. */
+.court {
+  --ball: 16px;
+  --dot: 12px;
+  --paddle-h: 80px;
+  --arc-h: calc(100cqh - var(--keys-h) - var(--headroom));
+  /* Same gravity as the main arc: 74/600 of its height reproduces the bounce timing below. */
+  --bounce-h: calc(var(--arc-h) * 0.1233);
+  /* One full rally: paddle → keys → arc → keys → paddle, then back the other way. */
+  --rally: 6.0s;
+
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.courtNotes {
+  position: absolute;
+  top: 32px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 2.2;
+  color: var(--faint);
+  white-space: pre;
+}
+
+.courtNotes sub {
+  font-size: 0.7em;
+  line-height: 0;
+  vertical-align: -0.35em;
+}
+
+.courtEquations {
+  left: 3%;
+}
+
+.courtCode {
+  right: 3%;
+}
+
+.arcDot {
+  position: absolute;
+  left: calc(var(--x) - var(--dot) / 2);
+  bottom: calc(var(--keys-h) + (var(--ball) - var(--dot)) / 2 + var(--arc-h) * var(--y));
+  width: var(--dot);
+  height: var(--dot);
+  background: var(--arc-dot);
+}
+
+.ballTrack {
+  position: absolute;
+  left: 0;
+  bottom: var(--keys-h);
+  width: 100%;
+  height: var(--ball);
+  transform: translateX(calc(var(--arc-start) - var(--ball) / 2));
+  animation: ball-x var(--rally) linear infinite;
+}
+
+.ball {
+  width: var(--ball);
+  height: var(--ball);
+  background: var(--accent);
+  box-shadow: 0 0 18px var(--accent);
+  animation: ball-y var(--rally) infinite;
+}
+
+.paddle {
+  position: absolute;
+  bottom: calc(var(--keys-h) + var(--bounce-h) + (var(--ball) - var(--paddle-h)) / 2);
+  width: var(--dot);
+  height: var(--paddle-h);
+  background: var(--text);
+}
+
+.paddleLeft {
+  left: calc(var(--paddle-left) - var(--dot));
+  animation: paddle-hit-left var(--rally) linear infinite;
+}
+
+.paddleRight {
+  left: var(--paddle-right);
+  animation: paddle-hit-right var(--rally) linear infinite;
+}
+
+.keys {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--keys-h);
+  display: flex;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.key {
+  position: relative;
+  flex: 1 1 0;
+  background: var(--key);
+  border-right: 1px solid var(--bg);
+}
+
+.keyLitStart {
+  animation: key-lit-start var(--rally) linear infinite;
+}
+
+.keyLitEnd {
+  animation: key-lit-end var(--rally) linear infinite;
+}
+
+.blackKey {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: -30%;
+  width: 60%;
+  height: 60%;
+  background: var(--black-key);
+}
+
+/* One rally, symmetric around 50% (right paddle) and 0%/100% (left paddle): drop from the
+   paddle onto the keys (6.49%), arc across to the apex (25%) and down onto the far keys
+   (43.51%), hop up into the right paddle (50%), then the same in reverse. Every segment uses
+   the exact quadratic easing, so the ball traces the dots. Horizontal positions are the
+   ball's center. */
+@keyframes ball-x {
+  0%,
+  100% {
+    transform: translateX(var(--paddle-left));
+  }
+  6.49%,
+  93.51% {
+    transform: translateX(calc(var(--arc-start) - var(--ball) / 2));
+  }
+  43.51%,
+  56.49% {
+    transform: translateX(calc(var(--arc-end) - var(--ball) / 2));
+  }
+  50% {
+    transform: translateX(calc(var(--paddle-right) - var(--ball)));
+  }
+}
+
+@keyframes ball-y {
+  0%,
+  50% {
+    transform: translateY(calc(-1 * var(--bounce-h)));
+    animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333);
+  }
+  6.49%,
+  56.49% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1);
+  }
+  25%,
+  75% {
+    transform: translateY(calc(-1 * var(--arc-h)));
+    animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333);
+  }
+  43.51%,
+  93.51% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1);
+  }
+  100% {
+    transform: translateY(calc(-1 * var(--bounce-h)));
+  }
+}
+
+@keyframes key-lit-start {
+  0%,
+  6.4%,
+  12.9%,
+  93.4%,
+  100% {
+    background: var(--key);
+  }
+  6.9%,
+  93.9% {
+    background: var(--accent);
+  }
+}
+
+@keyframes key-lit-end {
+  0%,
+  43.4%,
+  49.9%,
+  56.4%,
+  62.9%,
+  100% {
+    background: var(--key);
+  }
+  43.9%,
+  56.9% {
+    background: var(--accent);
+  }
+}
+
+@keyframes paddle-hit-left {
+  0%,
+  100% {
+    box-shadow: 0 0 18px var(--accent);
+  }
+  6%,
+  99.4% {
+    box-shadow: none;
+  }
+}
+
+@keyframes paddle-hit-right {
+  0%,
+  49.4%,
+  56%,
+  100% {
+    box-shadow: none;
+  }
+  50% {
+    box-shadow: 0 0 18px var(--accent);
+  }
+}
+
+/* On narrow screens the court leaves the text alone and becomes its own strip below it. */
+@media (max-width: 899px) {
+  .court {
+    --ball: 12px;
+    --dot: 9px;
+    --headroom: 20px;
+    --paddle-h: 48px;
+
+    position: relative;
+    inset: auto;
+    height: clamp(220px, 68vw, 320px);
+  }
+
+  .courtNotes {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ballTrack,
+  .ball,
+  .paddle,
+  .keyLitStart,
+  .keyLitEnd {
+    animation: none;
+  }
+}

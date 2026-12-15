@@ -1,34 +1,41 @@
+import SectionHeading from "./SectionHeading";
 import type { Project } from "../types";
-import { GitHubIcon, SeeLiveIcon } from "./Icons";
 import { featuredProjects } from "../data/content";
 
-function FeaturedProject({ title, tools, githubLink, liveLink, description }: Project) {
+function FeaturedProject({ title, summary, tools, githubLink, liveLink, image }: Project) {
   return (
-    <div className="featuredProject">
-      <div className="projectTitleAndLinks">
-        <h3 className="projectTitle">{title}</h3>
+    <article className="card projectCard">
+      {image ? (
+        <img className="projectImage" src={image.src} alt={image.alt} loading="lazy" />
+      ) : (
+        <div className="projectImage projectImageFallback" aria-hidden="true">
+          {title}
+        </div>
+      )}
+      <div className="projectBody">
+        <h3>{title}</h3>
+        <p className="muted">{summary}</p>
+        <p className="mono">{tools.join(" · ")}</p>
         <div className="projectLinks">
-          <GitHubIcon dest={githubLink} />
-          {liveLink && <SeeLiveIcon dest={liveLink} />}
+          {liveLink && (
+            <a href={liveLink} target="_blank" rel="noopener noreferrer">
+              Live ↗
+            </a>
+          )}
+          <a href={githubLink} target="_blank" rel="noopener noreferrer">
+            Source ↗
+          </a>
         </div>
       </div>
-      <p className="projectDescription">{description}</p>
-      <ul className="projectTools">
-        {tools.map((tool) => (
-          <li className="projectTool" key={tool}>
-            {tool}
-          </li>
-        ))}
-      </ul>
-    </div>
+    </article>
   );
 }
 
 export default function Projects() {
   return (
-    <section className="projects">
-      <h2>Featured Projects</h2>
-      <div className="featuredProjects">
+    <section id="projects" className="section">
+      <SectionHeading label="SIDE QUESTS" title="Projects" />
+      <div className="cardGrid">
         {featuredProjects.map((project) => (
           <FeaturedProject key={project.title} {...project} />
         ))}
