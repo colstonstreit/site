@@ -109,19 +109,23 @@ export const experiences: Experience[] = [
 
 export const featuredProjects: Project[] = [
   {
+    title: "Grade Calculator",
+    summary:
+      "Calculate what you need to get an A, including support for dropped homeworks and extra credit. Graph your final grade against what's still to come.",
+    tools: ["TypeScript", "React", "Vite", "MongoDB", "Node", "Express"],
+    githubLink: "https://github.com/colstonstreit/GradeCalculator",
+    liveLink: "https://colstonstreit.github.io/GradeCalculator/",
+    image: {
+      src: `${import.meta.env.BASE_URL}projects/GradeCalculator_FeatureImage.png`,
+      alt: "Grade Calculator course page showing current grade, target grade, and grade breakdown",
+    },
+  },
+  {
     title: "Kadence",
     summary:
       "Build playlists based on mood, intervals (high and low intensity), local artists, or live Fitbit heart rate, queued on Spotify or Apple Music. A group project for my Software Engineering Senior Project course.",
     tools: ["Next.js", "HTML/CSS", "MongoDB", "Spotify API", "Apple Music API", "Fitbit API"],
     githubLink: "https://github.com/AverySchaefer/Kadence_New",
-  },
-  {
-    title: "Grade Calculator",
-    summary:
-      "Calculate what you need to get an A, including support for dropped homeworks and extra credit. Graph your final grade against what's still to come.",
-    tools: ["JavaScript", "HTML/CSS", "MongoDB", "Node", "Express"],
-    githubLink: "https://github.com/colstonstreit/GradeCalculator",
-    liveLink: "https://colstonstreit.github.io/GradeCalculator/",
   },
   {
     title: "Scholasticate",
