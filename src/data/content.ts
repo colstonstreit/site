@@ -123,9 +123,13 @@ export const featuredProjects: Project[] = [
   {
     title: "Kadence",
     summary:
-      "Build playlists based on mood, intervals (high and low intensity), local artists, or live Fitbit heart rate, queued on Spotify or Apple Music. A group project for my Software Engineering Senior Project course.",
+      "Build playlists based on mood, intervals, local artists, or live Fitbit heart rate. Supports Spotify and Apple Music. A group project for my Software Engineering Senior Project course.",
     tools: ["Next.js", "HTML/CSS", "MongoDB", "Spotify API", "Apple Music API", "Fitbit API"],
-    githubLink: "https://github.com/AverySchaefer/Kadence_New",
+    githubLink: "https://github.com/colstonstreit/CS-40700-Kadence",
+    image: {
+      src: `${import.meta.env.BASE_URL}projects/Kadence_FeatureImage.png`,
+      alt: "Kadence app screens showing the login page, a user profile, and playlist settings",
+    },
   },
   {
     title: "Scholasticate",
@@ -133,6 +137,10 @@ export const featuredProjects: Project[] = [
       "Find classmates, message them, form study groups, and see friends live on a map. A group project for my Intro to Software Engineering course.",
     tools: ["JavaScript", "HTML/CSS", "SQLite", "Flask", "Mapbox API"],
     githubLink: "https://github.com/colstonstreit/CS-30700-Scholasticate",
+    image: {
+      src: `${import.meta.env.BASE_URL}projects/Scholasticate_FeatureImage.png`,
+      alt: "The sign up page for the Scholasticate website.",
+    },
   },
 ];
 
